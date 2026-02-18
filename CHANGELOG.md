@@ -1,3 +1,8 @@
+## 0.2.0
+
+Added Swift Package Manager support for the macOS federated plugin via
+`macos/deeplink_x_macos/Package.swift` while keeping CocoaPods compatibility.
+
 ## 0.1.0
 
 Updated deeplink_x_platform_interface to 0.1.0

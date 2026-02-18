@@ -2,6 +2,19 @@
 
 The MacOS implementation of `deeplink_x`.
 
+## Swift Package Manager
+
+This plugin now includes Swift Package Manager metadata in
+`macos/deeplink_x_macos/Package.swift`.
+
+To test SPM resolution in a Flutter app, enable Flutter's SPM integration:
+
+```sh
+flutter config --enable-swift-package-manager
+```
+
+The plugin continues to support CocoaPods for projects that have not migrated.
+
 ## Usage
 
 This package is **endorsed**, which means you can simply use `deeplink_x`
