@@ -6,16 +6,20 @@ import PackageDescription
 let package = Package(
     name: "deeplink_x_macos",
     platforms: [
-        .macOS("10.15")
+        .macOS(.v12)
     ],
     products: [
         .library(name: "deeplink-x-macos", targets: ["deeplink_x_macos"])
     ],
-    dependencies: [],
+    dependencies: [
+        .package(name: "FlutterFramework", path: "../FlutterFramework")
+    ],
     targets: [
         .target(
             name: "deeplink_x_macos",
-            dependencies: [],
+            dependencies: [
+                .product(name: "FlutterFramework", package: "FlutterFramework")
+            ],
             resources: [
                 // If your plugin requires a privacy manifest, for example if it collects user
                 // data, update the PrivacyInfo.xcprivacy file to describe your plugin's

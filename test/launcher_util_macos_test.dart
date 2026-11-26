@@ -14,12 +14,6 @@ class TestLauncherUtilMacOS extends LauncherUtilMacOS {
 
   @override
   MethodChannel get methodChannel => _mockMethodChannel;
-
-  // Override to return controlled results for testing
-  @override
-  Future<bool> launchAppByScheme(final String scheme) async {
-    throw UnimplementedError('launchAppByScheme() not implemented on this platform.');
-  }
 }
 
 void main() {
@@ -43,9 +37,9 @@ void main() {
         );
       });
 
-      test('launchAppByScheme throws UnimplementedError', () {
+      test('launchAppByPackageName throws UnimplementedError', () {
         expect(
-          () => launcherUtil.launchAppByScheme('com.example.app'),
+          () => launcherUtil.launchAppByPackageName('com.example.app'),
           throwsA(isA<UnimplementedError>()),
         );
       });
@@ -68,7 +62,7 @@ void main() {
             'isBundleIDAvailable',
             {'bundleID': bundleID},
           ),
-        ).thenAnswer((final _) async => true);
+        ).thenAnswer((_) async => true);
 
         final result = await launcherUtil.isAppInstalledByPackageName(bundleID);
         expect(result, true);
@@ -82,7 +76,7 @@ void main() {
             'isBundleIDAvailable',
             {'bundleID': bundleID},
           ),
-        ).thenAnswer((final _) async => false);
+        ).thenAnswer((_) async => false);
 
         final result = await launcherUtil.isAppInstalledByPackageName(bundleID);
         expect(result, false);
@@ -103,7 +97,4 @@ void main() {
       });
     });
   });
-
-  // TODO: UnitTests for url_launcher related methods
-  // TODO: UnitTests for android_intent_plus related methods
 }

@@ -12,7 +12,7 @@ void main() {
   setUp(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
       channel,
-      (final methodCall) async {
+      (methodCall) async {
         log.add(methodCall);
         switch (methodCall.method) {
           case 'getPlatformVersion':

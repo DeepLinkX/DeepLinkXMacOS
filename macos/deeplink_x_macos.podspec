@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'deeplink_x_macos'
-  s.version          = '0.1.0'
+  s.version          = '0.3.0'
   s.summary          = 'MacOS implementation of deeplink_x'
   s.description      = <<-DESC
 MacOS implementation of deeplink_x
@@ -18,7 +18,7 @@ MacOS implementation of deeplink_x
 
   s.dependency 'FlutterMacOS'
 
-  s.platform = :osx, '10.15'
+  s.platform = :osx, '12.0'
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }
   s.swift_version = '5.0'
 end

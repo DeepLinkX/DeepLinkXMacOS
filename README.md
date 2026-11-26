@@ -15,6 +15,10 @@ flutter config --enable-swift-package-manager
 
 The plugin continues to support CocoaPods for projects that have not migrated.
 
+## Compatibility
+
+Version 0.3.0 supports DeeplinkX 2.0 and requires Flutter 3.50.0 and Dart 3.14.0. Launch URLs through the system handler and check app availability by bundle identifier. The minimum deployment target is macOS 12.0.
+
 ## Usage
 
 This package is **endorsed**, which means you can simply use `deeplink_x`
