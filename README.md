@@ -17,7 +17,7 @@ The plugin continues to support CocoaPods for projects that have not migrated.
 
 ## Compatibility
 
-Version 0.3.0 supports DeeplinkX 2.0 and requires Flutter 3.50.0 and Dart 3.14.0. Launch URLs through the system handler and check app availability by bundle identifier. The minimum deployment target is macOS 12.0.
+Version 0.3.1 supports DeeplinkX 2.0 and requires Flutter 3.50.0 and Dart 3.14.0. Launch URLs through the system handler and check app availability by bundle identifier. The minimum deployment target is macOS 12.0.
 
 ## Usage
 
@@ -27,3 +27,5 @@ so you do not need to add it to your `pubspec.yaml`.
 
 However, if you `import` this package to use any of its APIs directly, you
 should add it to your `pubspec.yaml` as usual.
+
+Report failures from the bundle lookup channel separately from an unavailable application.

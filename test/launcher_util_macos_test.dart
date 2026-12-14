@@ -82,7 +82,7 @@ void main() {
         expect(result, false);
       });
 
-      test('isAppInstalledByPackageName returns false when method channel throws exception', () async {
+      test('isAppInstalledByPackageName propagates method channel errors', () async {
         const bundleID = 'com.example.error';
 
         when(
@@ -92,8 +92,7 @@ void main() {
           ),
         ).thenThrow(PlatformException(code: 'ERROR'));
 
-        final result = await launcherUtil.isAppInstalledByPackageName(bundleID);
-        expect(result, false);
+        await expectLater(launcherUtil.isAppInstalledByPackageName(bundleID), throwsA(isA<PlatformException>()));
       });
     });
   });

@@ -1,3 +1,9 @@
+## 0.3.1
+
+### Fixed
+
+* Report failures from the bundle lookup channel separately from an unavailable application.
+
 ## 0.3.0
 
 ### Breaking Changes

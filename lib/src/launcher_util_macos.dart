@@ -28,19 +28,12 @@ class LauncherUtilMacOS extends LauncherUtilPlatform {
   }
 
   @override
-  Future<bool> isAppInstalledByPackageName(String packageName) async {
-    try {
-      final bool isAvailable =
-          await methodChannel.invokeMethod<bool>(
-            'isBundleIDAvailable',
-            {'bundleID': packageName},
-          ) ??
-          false;
-      return isAvailable;
-    } on Exception catch (_) {
-      return false;
-    }
-  }
+  Future<bool> isAppInstalledByPackageName(String packageName) async =>
+      await methodChannel.invokeMethod<bool>(
+        'isBundleIDAvailable',
+        {'bundleID': packageName},
+      ) ??
+      false;
 
   @override
   Future<bool> launchAppByPackageName(String packageName) async {
