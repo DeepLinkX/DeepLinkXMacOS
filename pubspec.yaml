@@ -1,5 +1,5 @@
 name: deeplink_x_macos
-description: "MacOS implementation of the deeplink_x plugin."
+description: "macOS implementation of deeplink_x for Flutter. Checks installed apps by bundle identifier and opens external links."
 version: 0.3.0
 
 repository: https://github.com/DeeplinkX/DeeplinkXMacOS
