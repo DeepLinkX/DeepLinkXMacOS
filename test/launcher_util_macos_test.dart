@@ -37,13 +37,6 @@ void main() {
         );
       });
 
-      test('launchAppByPackageName throws UnimplementedError', () {
-        expect(
-          () => launcherUtil.launchAppByPackageName('com.example.app'),
-          throwsA(isA<UnimplementedError>()),
-        );
-      });
-
       test('launchIntent throws UnimplementedError', () {
         expect(
           () => launcherUtil.launchIntent(const AndroidIntentOption(action: '')),

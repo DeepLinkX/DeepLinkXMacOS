@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'deeplink_x_macos'
-  s.version          = '0.3.0'
+  s.version          = '0.3.2'
   s.summary          = 'MacOS implementation of deeplink_x'
   s.description      = <<-DESC
 MacOS implementation of deeplink_x
