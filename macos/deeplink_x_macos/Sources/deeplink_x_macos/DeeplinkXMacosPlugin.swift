@@ -24,6 +24,32 @@ public class DeeplinkXMacosPlugin: NSObject, FlutterPlugin {
         return
       }
       result(checkBundleIDAvailability(bundleID: bundleID))
+    case "openApplication", "openMail":
+      guard let arguments = call.arguments as? [String: Any],
+        let id = arguments["id"] as? String,
+        let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id)
+      else {
+        result(false)
+        return
+      }
+      let config = NSWorkspace.OpenConfiguration()
+      let complete: (NSRunningApplication?, Error?) -> Void = { running, error in
+        DispatchQueue.main.async { result(running != nil && error == nil) }
+      }
+      if call.method == "openApplication" {
+        NSWorkspace.shared.openApplication(at: app, configuration: config, completionHandler: complete)
+        return
+      }
+      guard ["com.microsoft.Outlook", "ch.protonmail.desktop"].contains(id),
+        let string = arguments["uri"] as? String,
+        let uri = URL(string: string), uri.scheme == "mailto", uri.host == nil,
+        uri.fragment == nil
+      else {
+        result(false)
+        return
+      }
+      NSWorkspace.shared.open([uri], withApplicationAt: app, configuration: config,
+                              completionHandler: complete)
     default:
       result(FlutterMethodNotImplemented)
     }

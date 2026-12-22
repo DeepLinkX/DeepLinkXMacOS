@@ -1,3 +1,9 @@
+## 0.3.2
+
+### Added
+
+* Resolve a bundle ID through NSWorkspace and open the application or a mailto URI with that exact application.
+
 ## 0.3.1
 
 ### Fixed

@@ -36,8 +36,15 @@ class LauncherUtilMacOS extends LauncherUtilPlatform {
       false;
 
   @override
-  Future<bool> launchAppByPackageName(String packageName) async {
-    throw UnimplementedError('launchAppByPackageName() not implemented on this platform.');
+  Future<bool> launchAppByPackageName(String packageName) async =>
+      await methodChannel.invokeMethod<bool>('openApplication', {'id': packageName}) ?? false;
+
+  @override
+  Future<bool> launchNativeUrl(Uri uri, {String? packageName}) async {
+    if (packageName == null || !uri.isScheme('mailto') || uri.hasAuthority || uri.hasFragment) {
+      return false;
+    }
+    return await methodChannel.invokeMethod<bool>('openMail', {'id': packageName, 'uri': uri.toString()}) ?? false;
   }
 
   @override
